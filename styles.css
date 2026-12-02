@@ -3779,45 +3779,243 @@ body[data-theme="dynobex"] .form-group select {
     }
 }
 
-/* Project action buttons */
+/* =========================================
+   PROJECT VIEW WEBSITE BUTTON
+   Compatible with all 3 DYNOBEX themes
+========================================= */
+
+.project-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 22px;
+}
+
 .project-btn {
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
 
-    padding: 13px 20px;
+    padding: 13px 24px;
+    min-height: 48px;
+
+    background: linear-gradient(
+        135deg,
+        #2563eb 0%,
+        #06b6d4 100%
+    );
+
+    color: #ffffff !important;
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    text-decoration: none !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.75);
     border-radius: 12px;
 
-    font-weight: 600;
-    text-decoration: none;
+    box-shadow:
+        0 5px 18px rgba(6, 182, 212, 0.30),
+        0 0 0 3px rgba(37, 99, 235, 0.12);
 
     transition:
-        transform .25s ease,
-        background .25s ease,
-        box-shadow .25s ease;
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease;
+
+    overflow: hidden;
+    z-index: 1;
 }
 
+/* Small website icon */
+.project-btn i {
+    font-size: 15px;
+    transition: transform 0.25s ease;
+}
+
+/* Hover highlight */
 .project-btn:hover {
-    transform: translateY(-3px);
+    background: linear-gradient(
+        135deg,
+        #06b6d4 0%,
+        #2563eb 100%
+    );
+
+    color: #ffffff !important;
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 10px 28px rgba(6, 182, 212, 0.45),
+        0 0 0 4px rgba(6, 182, 212, 0.18);
+
+    border-color: #ffffff;
 }
 
+.project-btn:hover i {
+    transform: translateX(4px);
+}
+
+/* Keyboard accessibility */
+.project-btn:focus-visible {
+    outline: 3px solid #facc15;
+    outline-offset: 4px;
+}
+
+/* Secondary project button */
 .secondary-project-btn {
-    color: var(--theme-primary, #1746A2);
     background: transparent;
-    border: 1px solid currentColor;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    box-shadow: none;
 }
 
 .secondary-project-btn:hover {
-    background: var(--theme-primary, #1746A2);
-    color: #ffffff;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, .15);
+    background: rgba(255, 255, 255, 0.12);
+    border-color: #06b6d4;
+    box-shadow: 0 0 18px rgba(6, 182, 212, 0.25);
 }
 
-/* Keep project buttons neatly arranged */
-.project-display-info .project-actions {
+/* Mobile */
+@media (max-width: 576px) {
+    .project-actions {
+        gap: 12px;
+    }
+
+    .project-btn {
+        padding: 12px 18px;
+        font-size: 13px;
+        min-height: 46px;
+    }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .project-btn,
+    .project-btn i {
+        transition: none;
+    }
+
+    .project-btn:hover {
+        transform: none;
+    }
+}  
+
+
+/* =========================================
+   FLOATING CONTACT ACTIONS
+   Order: Call → WhatsApp → Chatbot
+========================================= */
+
+.call-float,
+.whatsapp-float,
+.chat-toggle {
+    position: fixed;
+    right: 24px;
+
+    width: 58px;
+    height: 58px;
+
     display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 24px;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 18px;
+    border: 1px solid var(--floating-border, rgba(255,255,255,.18));
+
+    color: #ffffff;
+    font-size: 25px;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease,
+        background .3s ease;
+
+    z-index: 999;
+}
+
+/* Call — top */
+.call-float {
+    bottom: 176px;
+    background: var(--theme-primary, #1746A2);
+}
+
+/* WhatsApp — middle */
+.whatsapp-float {
+    bottom: 104px;
+    background: #25D366;
+}
+
+/* Chatbot — bottom */
+.chat-toggle {
+    bottom: 32px;
+    background: var(--theme-accent, #16B8D4);
+    cursor: pointer;
+}
+
+/* Hover */
+.call-float:hover,
+.whatsapp-float:hover,
+.chat-toggle:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 35px rgba(0, 0, 0, 0.3);
+}
+
+/* Midnight Blue — Corporate Technology */
+body[data-theme="midnight"] {
+    --theme-primary: #1746A2;
+    --theme-accent: #16B8D4;
+    --floating-border: rgba(22, 184, 212, .35);
+}
+
+/* Graphite Teal — Intelligent Innovation */
+body[data-theme="graphite"] {
+    --theme-primary: #075B62;
+    --theme-accent: #20D6C5;
+    --floating-border: rgba(32, 214, 197, .35);
+}
+
+/* Obsidian Violet — Premium Digital Studio */
+body[data-theme="obsidian"] {
+    --theme-primary: #4931A8;
+    --theme-accent: #A66BFF;
+    --floating-border: rgba(166, 107, 255, .35);
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .call-float,
+    .whatsapp-float,
+    .chat-toggle {
+        right: 16px;
+        width: 52px;
+        height: 52px;
+        border-radius: 16px;
+        font-size: 22px;
+    }
+
+    .call-float {
+        bottom: 160px;
+    }
+
+    .whatsapp-float {
+        bottom: 96px;
+    }
+
+    .chat-toggle {
+        bottom: 32px;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .call-float,
+    .whatsapp-float,
+    .chat-toggle {
+        transition: none;
+    }
 }
